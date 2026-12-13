@@ -1,0 +1,14 @@
+services:
+  code-server:
+    container_name: code-server
+    build: .
+    image: go-env
+    env_file:
+      - .env
+    environment:
+      - PASSWORD=${PASSWORD}
+    volumes:
+      - ..:/home/coder/project
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    restart: unless-stopped
